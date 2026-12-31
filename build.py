@@ -55,12 +55,10 @@ MARKDOWN = (
 )
 
 
-def render(body):
-    tokens = MARKDOWN.parse(body)
+def parse_body(body, env):
+    tokens = MARKDOWN.parse(body, env)
     fences = []
     for token in tokens:
-        if token.type in ("heading_open", "heading_close"):
-            token.tag = f"h{min(6, int(token.tag[1]) + 1)}"
         if token.type == "fence" and token.info.strip().split()[:1] == ["rocq"]:
             fences.append(token)
         if token.type == "inline":
@@ -72,7 +70,38 @@ def render(body):
         for fence, snippet in zip(fences, snippets, strict=True):
             fence.type = "html_block"
             fence.content = snippet
-    return MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
+    return tokens
+
+
+def note_title(tokens, env):
+    """Lift the first top-level heading into the page header, keeping its anchor."""
+    for i, token in enumerate(tokens):
+        if token.type != "heading_open" or token.tag != "h1" or token.level != 0:
+            continue
+        inline = tokens[i + 1]
+        title = "".join(
+            child.content for child in inline.children if child.type in ("text", "code_inline", "math_inline")
+        ).strip()
+        if not title:
+            break
+        del tokens[i : i + 3]  # heading_open, inline, heading_close
+        return dict(
+            title=title, title_id=token.attrGet("id"), title_html=MARKDOWN.renderInline(inline.content, env)
+        )
+    raise ValueError("published notes need a non-empty top-level # heading")
+
+
+def render_body(tokens, env, *, note):
+    # A note's initial ## sections already sit directly below its title. Later
+    # # sections (and their subsections) need one extra level, as do legacy pages.
+    shift = not note
+    for token in tokens:
+        if token.type in ("heading_open", "heading_close"):
+            if token.tag == "h1" and token.level == 0:
+                shift = True
+            if shift or token.tag == "h1":
+                token.tag = f"h{min(6, int(token.tag[1]) + 1)}"
+    return MARKDOWN.renderer.render(tokens, MARKDOWN.options, env)
 
 
 def article(path, url):
@@ -81,15 +110,19 @@ def article(path, url):
     if not sep or not text.startswith("---\n"):
         raise ValueError(f"{path}: missing front matter")
     metadata = yaml.safe_load(header)
-    expected = {"title", "date"} if url.startswith("/notes/") else {"title"}
+    note = url.startswith("/notes/")
+    expected = {"title", "date"} if note else {"title"}
     if not isinstance(metadata, dict) or metadata.keys() != expected:
         raise ValueError(f"{path}: expected only {sorted(expected)}")
     published = date.fromisoformat(metadata["date"]) if "date" in metadata else None
     try:
-        html = render(body)
+        env = {}
+        tokens = parse_body(body, env)
+        heading = note_title(tokens, env) if note else dict(title=metadata["title"])
+        html = render_body(tokens, env, note=note)
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
         raise ValueError(f"{path.name}: {exc}") from exc
-    return dict(url=url, title=metadata["title"], date=published, body=html)
+    return dict(url=url, date=published, body=html, **heading)
 
 
 def check_links(output):

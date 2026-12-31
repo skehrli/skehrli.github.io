@@ -4,9 +4,6 @@ title: Classical Computation
 date: '2026-12-31'
 ---
 
-A messy collection of personal notes, regurgitations of excellent cited sources written up for the
-sole purpose of aiding my own understanding, and posted for the main purpose of tricking my brain.
-
 # The curious computational interpretation of classical FOL
 
 ## A computational interpretation of intuitionistic first-order logic
@@ -55,7 +52,7 @@ For a different perspective, we can think of this as a game with an opponent. We
 ¬(X ∨ ¬X) is false. Our opponent insists it is true; they are essentially telling us that they
 can refute any evidence of both X and ¬X. If we can construct such evidence, we win. We now trick
 our opponent; they claim in particular that they can refute evidence of X, but this is exactly ¬X.
-So we win by providing evidence for ¬X, which we get by the procedure of the opponent itself!
+So we win by providing evidence for ¬X, which we get from the procedure of the opponent itself!
 
 ## Computational LEM with continuations
 But now, we want to prove the LEM itself. Let's consider a computational interpretation of intuitionistic
@@ -145,3 +142,4 @@ precisely what the above LEM proof is doing.
 # Sources
 - <https://www.cs.cmu.edu/~rwh/courses/clogic/www/handouts/callcc.pdf>
 - <https://www.cl.cam.ac.uk/~tgg22/publications/popl90.pdf>
+- <https://en.wikipedia.org/wiki/Brouwer%E2%80%93Heyting%E2%80%93Kolmogorov_interpretation>
