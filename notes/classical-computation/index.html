@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Sascha Kehrli">
-  <title>Classical Computation | Sascha Kehrli</title>
+  <title>The curious computational interpretation of classical FOL | Sascha Kehrli</title>
   <link rel="stylesheet" href="/css/alectryon.css">
   <link rel="stylesheet" href="/css/code.css">
   <link rel="stylesheet" href="/css/site.css">
@@ -18,13 +18,12 @@
     </nav>
   </header>
   <main>
-    <h1>Classical Computation</h1>
+    
+    <h1 class="note-title" id="the-curious-computational-interpretation-of-classical-fol">The curious computational interpretation of classical FOL</h1>
+    
     <time datetime="2026-12-31">December 31, 2026</time>
     
-    <p>A messy collection of personal notes, regurgitations of excellent cited sources written up for the
-sole purpose of aiding my own understanding, and posted for the main purpose of tricking my brain.</p>
-<h2 id="the-curious-computational-interpretation-of-classical-fol"><a class="header-anchor" href="#the-curious-computational-interpretation-of-classical-fol">¶</a>The curious computational interpretation of classical FOL</h2>
-<h3 id="a-computational-interpretation-of-intuitionistic-first-order-logic"><a class="header-anchor" href="#a-computational-interpretation-of-intuitionistic-first-order-logic">¶</a>A computational interpretation of intuitionistic first-order logic</h3>
+    <h2 id="a-computational-interpretation-of-intuitionistic-first-order-logic"><a class="header-anchor" href="#a-computational-interpretation-of-intuitionistic-first-order-logic">¶</a>A computational interpretation of intuitionistic first-order logic</h2>
 <p>The BHK interpretation is a simple computational interpretation of intuitionistic first-order logic.
 It interprets the connectives of the logic in the following way:</p>
 <ul>
@@ -40,7 +39,7 @@ It interprets the connectives of the logic in the following way:</p>
 fact that even classical FOL has a computational interpretation. The missing piece is an interpretation
 of the law of excluded middle ∀ P, P ∨ ¬P, or one of its equivalent formulations (such as double negation
 elimination).</p>
-<h3 id="constructive-proof-of-lem"><a class="header-anchor" href="#constructive-proof-of-lem">¶</a>Constructive Proof of ¬¬LEM</h3>
+<h2 id="constructive-proof-of-lem"><a class="header-anchor" href="#constructive-proof-of-lem">¶</a>Constructive Proof of ¬¬LEM</h2>
 <p>The double negation of the LEM can already be proven constructively:</p>
 <p>For arbitrary P : Prop, need to show ¬¬(P ∨ ¬P).
 Proof term:</p>
@@ -65,8 +64,8 @@ have ¬X! So we are done.</p>
 ¬(X ∨ ¬X) is false. Our opponent insists it is true; they are essentially telling us that they
 can refute any evidence of both X and ¬X. If we can construct such evidence, we win. We now trick
 our opponent; they claim in particular that they can refute evidence of X, but this is exactly ¬X.
-So we win by providing evidence for ¬X, which we get by the procedure of the opponent itself!</p>
-<h3 id="computational-lem-with-continuations"><a class="header-anchor" href="#computational-lem-with-continuations">¶</a>Computational LEM with continuations</h3>
+So we win by providing evidence for ¬X, which we get from the procedure of the opponent itself!</p>
+<h2 id="computational-lem-with-continuations"><a class="header-anchor" href="#computational-lem-with-continuations">¶</a>Computational LEM with continuations</h2>
 <p>But now, we want to prove the LEM itself. Let's consider a computational interpretation of intuitionistic
 FOL as a programming language; a dependent type theory, corresponding closely to the above BHK interpretation.
 We have dependent function types and inductive types, allowing us to encode tagged unions and dependent pairs.
@@ -107,7 +106,7 @@ type signature:</p>
 </span></span><span class="alectryon-wsp">  </span><span class="alectryon-sentence"><span class="alectryon-input"><span class="kn">Variable</span> <span class="nv">cont</span> : <span class="kt">Type</span> -&gt; <span class="kt">Type</span>.</span><span class="alectryon-wsp">
 </span></span><span class="alectryon-wsp">  </span><span class="alectryon-sentence"><span class="alectryon-input"><span class="kn">Variable</span> <span class="nv">callcc</span> : <span class="k">forall</span> <span class="nv">A</span> : <span class="kt">Type</span>, (cont A -&gt; A) -&gt; A.</span><span class="alectryon-wsp">
 </span></span><span class="alectryon-wsp">  </span><span class="alectryon-sentence"><span class="alectryon-input"><span class="kn">Variable</span> <span class="nv">throw</span> : <span class="k">forall</span> <span class="nv">A</span> <span class="nv">B</span> : <span class="kt">Type</span>, cont A -&gt; A -&gt; B.</span><span class="alectryon-wsp">
-</span></span></pre><h3 id="implementing-the-lem-using-continuations"><a class="header-anchor" href="#implementing-the-lem-using-continuations">¶</a>Implementing the LEM using continuations</h3>
+</span></span></pre><h2 id="implementing-the-lem-using-continuations"><a class="header-anchor" href="#implementing-the-lem-using-continuations">¶</a>Implementing the LEM using continuations</h2>
 <p>Using these 3 constants, we can compute/prove/inhabit the law of excluded middle!
 Concretely, the following program in this calculus has type ∀ P, P ∨ ¬P.</p>
 
@@ -148,6 +147,7 @@ precisely what the above LEM proof is doing.</p>
 <ul>
 <li><a href="https://www.cs.cmu.edu/~rwh/courses/clogic/www/handouts/callcc.pdf">https://www.cs.cmu.edu/~rwh/courses/clogic/www/handouts/callcc.pdf</a></li>
 <li><a href="https://www.cl.cam.ac.uk/~tgg22/publications/popl90.pdf">https://www.cl.cam.ac.uk/~tgg22/publications/popl90.pdf</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Brouwer%E2%80%93Heyting%E2%80%93Kolmogorov_interpretation">https://en.wikipedia.org/wiki/Brouwer–Heyting–Kolmogorov_interpretation</a></li>
 </ul>
 
     

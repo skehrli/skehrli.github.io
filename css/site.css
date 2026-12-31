@@ -66,6 +66,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 { font-size: 2.2rem; color: #89aaeb; text-align: center; }
+.note-title { font-size: 1.8rem; text-wrap: balance; }
 .header-anchor {
   float: left;
   margin-left: -0.8em;
@@ -127,6 +128,7 @@ pre.highlight :is(.c, .c1, .cm) { color: #a7b4cc; }
 @media (max-width: 48rem) {
   .header-anchor { float: right; margin-left: 0.35em; }
   h1 { font-size: 1.9rem; }
+  .note-title { font-size: 1.65rem; }
   .entries li { display: block; margin-block: 1rem; }
   .entries time { display: block; font-size: 0.9rem; }
   pre { margin-inline: -0.6rem; }
