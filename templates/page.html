@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="{{ name }}">
+  <title>{{ page.title }} | {{ "PhD Student, MPI-SWS" if page.url == "/" else name }}</title>
+  {% if 'alectryon-io' in page.body %}<link rel="stylesheet" href="/css/alectryon.css">{% endif %}
+  {% if 'highlight' in page.body %}<link rel="stylesheet" href="/css/code.css">{% endif %}
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header>
+    {% if page.url == "/" %}<h1 class="name">{{ name }}</h1>{% else %}<div class="name">{{ name }}</div>{% endif %}
+    <nav aria-label="Main">
+      <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+      <a href="/notes/"{% if page.url == "/notes/" %} aria-current="page"{% endif %}>Notes</a>
+    </nav>
+  </header>
+  <main>
+    {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
+    {% if page.date %}<time datetime="{{ page.date }}">{{ page.date.strftime("%B %-d, %Y") }}</time>{% endif %}
+    {% if entries is not none %}
+    <ul class="entries">
+      {% for entry in entries %}
+      <li>
+        {% if entry.date %}<time datetime="{{ entry.date }}">{{ entry.date.strftime("%b %-d, %Y") }}</time>{% endif %}
+        <a href="{{ entry.url }}">{{ entry.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    {{ page.body | safe }}
+    {% endif %}
+  </main>
+</body>
+</html>

@@ -1,38 +1,49 @@
-name: Publish to GitHub Pages
+name: Check and publish the site
 
 on:
+  pull_request:
   push:
-    branches:
-      - master
-      - v2
+    branches: [v2, master]
+
+permissions:
+  contents: read
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out
-        uses: actions/checkout@v1
-
-      - name: Check out the style repo
-        run: git clone --depth 1 https://git.sr.ht/~daviwil/daviwil.com daviwil.com
-
-      - name: Install Emacs
-        uses: purcell/setup-emacs@master
+      - uses: actions/checkout@v4
         with:
-          version: 27.2
-
-      - name: Build the site
-        run: |
-          cp -R daviwil.com/public .
-          emacs --batch -l ./publish.el --funcall dw/publish
-
-      - name: Link Checker
-        uses: lycheeverse/lychee-action@v1.0.8
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v7
+      - uses: ocaml/setup-ocaml@v3
         with:
-          args: --verbose --no-progress ./public/**/*.html
+          ocaml-compiler: "5.2"
+          opam-pin: false
+      - run: opam install -y rocq-core.9.1.1 coq-lsp.0.2.5+9.1
+      - name: Check Rocq, render Markdown and validate local links
+        run: opam exec -- uv run --locked build.py
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: site
+          path: public/
+          include-hidden-files: true
 
-      - name: Publish generated content to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@4.1.4
+  publish:
+    if: github.event_name == 'push'
+    needs: build
+    permissions:
+      contents: write
+    concurrency: github-pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: public/
+      - uses: JamesIves/github-pages-deploy-action@v4
         with:
           branch: gh-pages
           folder: public

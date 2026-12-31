@@ -1,9 +1,12 @@
-; Don't commit downloaded Emacs packages
+# Local toolchain and generated HTML
+/.venv/
+/.opam-switch
+/_opam/
+/public/
+__pycache__/
+.ruff_cache/
+.DS_Store
+
 .packages/
-
-; Ignore the org-publish cache
 .org-cache/
-
-; Ignore output files
-public/
 org-output/
