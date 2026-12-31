@@ -1,44 +1,52 @@
-<!-- Generated from 399cb2a on 2026-07-09 @ 16:42 with Emacs 27.2 (Org mode 9.4.4) -->
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta author="System Crafters - David Wilson"/><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/><link rel="alternative" type="application/rss+xml" title="System Crafters News" href="/rss/news.xml"/><link rel="stylesheet" href="/css/code.css"/><link rel="stylesheet" href="/css/site.css"/><script defer="defer" data-domain="systemcrafters.net" src="https://plausible.io/js/plausible.js"></script><title>Sascha Kehrli | PhD Student, MPI-SWS</title></head><body><header class="site-header"><div class="container"><div class="site-title" style="text-align:center;">Sascha Kehrli</div></div><div class="site-masthead"><div class="container"><nav class="nav"><a class="nav-link" href="/">Home</a> </nav></div></div></header><div class="container"><div class="site-post"><h1 class="site-post-title center"></h1><p class="site-post-meta center"></p><div id="content"><p>
-I&rsquo;m a PhD student at <a href="https://www.mpi-sws.org/">MPI-SWS</a> in Saarbrücken, Germany, advised by Derek Dreyer. I&rsquo;m interested in PL, logic, and verification.
-</p>
-
-<p>
-You can reach me at skehrli[at]mpi-sws[.]org.
-</p>
-
-<h2><a id="education" class="anchor" href="#education">¶</a>Education</h2><div class="outline-text-2" id="text-org02e88a5">
-<ul class="org-ul">
-<li>PhD in Computer Science, <b>MPI-SWS</b> (ongoing).</li>
-<li>BSc in Computer Science, <b>ETH Zürich</b> (2021-2025).</li>
-<li>Exchange student, <b>University of Washington</b> (2023-2024).</li>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Sascha Kehrli">
+  <title>Sascha Kehrli | PhD Student, MPI-SWS</title>
+  
+  
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+  <header>
+    <h1 class="name">Sascha Kehrli</h1>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/notes/">Notes</a>
+    </nav>
+  </header>
+  <main>
+    
+    
+    
+    <p>I'm a PhD student at <a href="https://www.mpi-sws.org/">MPI-SWS</a> in Saarbrücken, Germany, advised by Derek Dreyer. I'm interested in PL, logic, and verification.</p>
+<p>You can reach me at skehrli[at]mpi-sws[.]org.</p>
+<h2 id="education"><a class="header-anchor" href="#education">¶</a>Education</h2>
+<ul>
+<li>PhD in Computer Science, <strong>MPI-SWS</strong> (ongoing).</li>
+<li>BSc in Computer Science, <strong>ETH Zürich</strong> (2021-2025).</li>
+<li>Exchange student, <strong>University of Washington</strong> (2023-2024).</li>
 </ul>
-</div>
-
-<h2><a id="research" class="anchor" href="#research">¶</a>Research</h2><div class="outline-text-2" id="text-orge6109a6">
-<ul class="org-ul">
-<li><p>
-As a research intern at UW, I designed and implemented a type system to prove the absence of resource leaks on collections of resources in Java. This is implemented as a checker in the excellent <a href="https://github.com/typetools/checker-framework">Java Checker Framework</a>. Advised by <a href="https://homes.cs.washington.edu/~mernst/">Michael Ernst</a>:
-</p>
-
-<p>
-<a href="https://github.com/skehrli/checker-framework">Resource Leak Checker For Collections</a>
-</p></li>
-
-<li><p>
-As a thesis intern at EPFL, I formalized a first-order arithmetic termed <span class="underline">Grounded Arithmetic</span> (based on the <a href="https://bford.info/pub/lang/gd/"><span class="underline">Grounded Deduction</span> logic</a>) in the Isabelle/Pure proof assistant. <span class="underline">Grounded Arithmetic</span> permits arbitrary recursion in definitions, allowing even non-terminating or circular definitions as terms in the logic. It can thus express arbitrary computation. To remain consistent in the presence of non-terminating terms, <span class="underline">Grounded Arithmetic</span> weakens many inference rules compared to classical arithmetic (its consistency was proven independently for a deep embedding in Isabelle/HOL). I axiomatized the logic atop the minimal Pure calculus and formalized a fair bit of basic arithmetic, including Cantor tuples and associated machinery. I also encoded inductive datatypes into the axiomatized natural number theory, providing a fully verified encoding of a List datatype, with all required theorems proven in <span class="underline">Grounded Arithmetic</span> itself. Advised by <a href="https://bford.info/">Bryan Ford</a>:
-</p>
-
-<p>
-<a href="https://bford.info/thesis/2025-kehrli/">Formalizing Grounded Arithmetic atop Isabelle/Pure</a>
-</p></li>
+<h2 id="research"><a class="header-anchor" href="#research">¶</a>Research</h2>
+<ul>
+<li>
+<p>As a research intern at UW, I designed and implemented a type system to prove the absence of resource leaks on collections of resources in Java. This is implemented as a checker in the excellent <a href="https://github.com/typetools/checker-framework">Java Checker Framework</a>. Advised by <a href="https://homes.cs.washington.edu/~mernst/">Michael Ernst</a>:</p>
+<p><a href="https://github.com/skehrli/checker-framework">Resource Leak Checker For Collections</a></p>
+</li>
+<li>
+<p>As a thesis intern at EPFL, I formalized a first-order arithmetic termed <em>Grounded Arithmetic</em> (based on the <a href="https://bford.info/pub/lang/gd/"><em>Grounded Deduction</em> logic</a>) in the Isabelle/Pure proof assistant. <em>Grounded Arithmetic</em> permits arbitrary recursion in definitions, allowing even non-terminating or circular definitions as terms in the logic. It can thus express arbitrary computation. To remain consistent in the presence of non-terminating terms, <em>Grounded Arithmetic</em> weakens many inference rules compared to classical arithmetic (its consistency was proven independently for a deep embedding in Isabelle/HOL). I axiomatized the logic atop the minimal Pure calculus and formalized a fair bit of basic arithmetic, including Cantor tuples and associated machinery. I also encoded inductive datatypes into the axiomatized natural number theory, providing a fully verified encoding of a List datatype, with all required theorems proven in <em>Grounded Arithmetic</em> itself. Advised by <a href="https://bford.info/">Bryan Ford</a>:</p>
+<p><a href="https://bford.info/thesis/2025-kehrli/">Formalizing Grounded Arithmetic atop Isabelle/Pure</a></p>
+</li>
 </ul>
-</div>
-
-<h2><a id="teaching" class="anchor" href="#teaching">¶</a>Teaching</h2><div class="outline-text-2" id="text-org0a5296a">
-<ul class="org-ul">
-<li>Teaching Assistant in <i>Parallel Programming</i> at ETH. Weekly lecture recaps for two classes of ~30 students each. I additionally authored <a href="https://online.fliphtml5.com/kxggl/swny/">lecture notes</a> for this class and received the <a href="https://inf.ethz.ch/news-and-events/spotlights/infk-news-channel/2023/05/2023-vis-teaching-awards.html">VIS Teaching Award</a> for extraordinary commitment as a TA.</li>
-<li>Teaching Assistant in <i>Algorithms &amp; Datastructures</i> at ETH. Weekly lecture recaps and exercise solving for a class of ~30 students.</li>
+<h2 id="teaching"><a class="header-anchor" href="#teaching">¶</a>Teaching</h2>
+<ul>
+<li>Teaching Assistant in <em>Parallel Programming</em> at ETH. Weekly lecture recaps for two classes of ~30 students each. I additionally authored <a href="https://online.fliphtml5.com/kxggl/swny/">lecture notes</a> for this class and received the <a href="https://inf.ethz.ch/news-and-events/spotlights/infk-news-channel/2023/05/2023-vis-teaching-awards.html">VIS Teaching Award</a> for extraordinary commitment as a TA.</li>
+<li>Teaching Assistant in <em>Algorithms &amp; Datastructures</em> at ETH. Weekly lecture recaps and exercise solving for a class of ~30 students.</li>
 </ul>
-</div>
-</div></div></div></body></html>
+
+    
+  </main>
+</body>
+</html>
